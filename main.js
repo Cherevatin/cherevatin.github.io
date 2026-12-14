@@ -9,44 +9,44 @@ const moonIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" st
 
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  toggle.innerHTML = theme === "dark" ? sunIcon : moonIcon;
-  
-  const avatar = document.querySelector(".profile-photo");
-  if (avatar) {
-    avatar.src = theme === "dark" ? "./assets/avatar-dark.png" : "./assets/avatar-light.png";
-  }
+  // toggle.innerHTML = theme === "dark" ? sunIcon : moonIcon;
+
+  // const avatar = document.querySelector(".profile-photo");
+  // if (avatar) {
+  //   avatar.src = theme === "dark" ? "./assets/avatar-dark.png" : "./assets/avatar-light.png";
+  // }
 }
 
 // Avatar preview functionality
 document.addEventListener("DOMContentLoaded", () => {
   const avatar = document.querySelector(".profile-photo");
   if (!avatar) return;
-  
+
   // Create preview container
   const preview = document.createElement("div");
   preview.className = "avatar-preview";
   preview.innerHTML = `<img src="${avatar.src}" alt="Profile Preview" /><div class="preview-close">×</div>`;
   document.body.appendChild(preview);
-  
+
   // Show preview on click
   avatar.addEventListener("click", (e) => {
     e.preventDefault();
     preview.classList.add("show");
   });
-  
+
   // Hide preview on close button click
   const closeBtn = preview.querySelector(".preview-close");
   closeBtn.addEventListener("click", () => {
     preview.classList.remove("show");
   });
-  
+
   // Hide preview when clicking outside
   document.addEventListener("click", (e) => {
     if (!avatar.contains(e.target) && !preview.contains(e.target)) {
       preview.classList.remove("show");
     }
   });
-  
+
   // Position preview centered on screen
   avatar.addEventListener("click", (e) => {
     if (preview.classList.contains("show")) {
@@ -125,11 +125,11 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
 
     try {
       await navigator.clipboard.writeText(value);
-      
+
       // Visual feedback
       btn.classList.add("copied");
       const originalInner = btn.innerHTML;
-      
+
       // Optional: change icon temporarily to a checkmark
       btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
@@ -137,7 +137,6 @@ document.querySelectorAll(".copy-btn").forEach((btn) => {
         btn.classList.remove("copied");
         btn.innerHTML = originalInner;
       }, 2000);
-
     } catch (err) {
       console.error("Failed to copy:", err);
     }
